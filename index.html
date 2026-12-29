@@ -1,1 +1,307 @@
-tr
+html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gitFriend | แนะนำเพื่อน</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #f4faf6;
+            color: #263c32;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 3px 15px #00000008;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #39a878;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #52665b;
+            margin-left: 25px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #39a878;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 390px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #d9f5e5, #effaf2);
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 6vw, 52px);
+            color: #27865e;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #61786a;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #39a878;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .hero button:hover {
+            background: #237c55;
+            transform: translateY(-3px);
+        }
+
+        /* Friends */
+        .friends {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .friends h2 {
+            font-size: 32px;
+            color: #27865e;
+        }
+
+        .subtitle {
+            color: #87958c;
+            margin: 8px 0 35px;
+        }
+
+        .friend-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #234b3510;
+            transition: .3s;
+            border: 1px solid #e2f2e7;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 28px #234b3520;
+        }
+
+        .avatar {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #d9f5e5;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            color: #27865e;
+        }
+
+        .card p {
+            color: #849188;
+            margin: 5px 0 15px;
+            font-size: 14px;
+        }
+
+        .card button {
+            border: none;
+            background: #e1f6e9;
+            color: #27865e;
+            padding: 9px 23px;
+            border-radius: 20px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .card button:hover {
+            background: #39a878;
+            color: white;
+        }
+
+        /* About */
+        .about {
+            background: #e5f5eb;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #27865e;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .about p {
+            max-width: 600px;
+            margin: auto;
+            color: #65786b;
+            line-height: 1.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #263c32;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0009;
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .popup-content h2 {
+            color: #27865e;
+            margin-bottom: 10px;
+        }
+
+        .popup-content button {
+            margin-top: 20px;
+            border: none;
+            background: #39a878;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .friends {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">gitFriend.</div>
+        <div>
+            <a href="#home">หน้าแรก</a>
+            <a href="#friends">เพื่อนของเรา</a>
+            <a href="#about">เกี่ยวกับ</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>WELCOME TO GITFRIEND 🌿</h1>
+        <p>พื้นที่เล็ก ๆ สำหรับแนะนำเพื่อนและเก็บความทรงจำดี ๆ</p>
+        <button onclick="document.getElementById('friends').scrollIntoView({behavior:'smooth'})">
+            ทำความรู้จักเพื่อน ๆ
+        </button>
+    </section>
+
+    <section class="friends" id="friends">
+        <h2>OUR FRIENDS</h2>
+        <p class="subtitle">มาทำความรู้จักสมาชิกในกลุ่มของเรากัน</p>
+
+        <div class="friend-container">
+
+            <div class="card">
+                <img class="avatar" src="https://i.pravatar.cc/200?img=12" alt="Profile">
+                <h3>Atom</h3>
+                <p>ชื่อเล่น : อะตอม</p>
+                <button onclick="showProfile('Atom','ชอบเล่นเกม และเรียนรู้สิ่งใหม่ ๆ')">
+                    ดูโปรไฟล์
+                </button>
+            </div>
+
+            <div class="card">
+                <img class="avatar" src="https://i.pravatar.cc/200?img=13" alt="Profile">
+                <h3>Friend 03</h3>
+                <p>ชื่อเล่น : เพื่อนคนที่ 2</p>
+                <button onclick="showProfile('Friend 02','งานอดิเรก : ใส่ข้อมูลเพื่อน')">
+                    ดูโปรไฟล์
+                </button>
+            </div>
+
+            <div class="card">
+                <img class="avatar" src="https://i.pravatar.cc/200
+    <h3>Friend 04</h3>
+                <p>ชื่อเล่น : เพื่อนคนที่ 4</p>
+                <button onclick="showProfile('Friend 02','งานอดิเรก : ใส่ข้อมูลเพื่อน')">
+                    ดูโปรไฟล์
+                </button>
+            </div>
+
+            <div class="card">
+                <img class="avatar" src="https://i.pravatar.cc/200
